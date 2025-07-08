@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Survey – KindLink</title></head>
+<body>
+    <h1>Your Preferences</h1>
+    <form action="/survey" method="post">
+        <label>Age:
+            <input type="number" name="age" min="5" max="120" required>
+        </label><br><br>
+
+        <label>Interests:<br>
+            <select name="interests" multiple>
+                <option>Music</option>
+                <option>Movies</option>
+                <option>Sports</option>
+                <option>Cooking</option>
+                <option>Books</option>
+                <option>Gaming</option>
+                <option>Technology</option>
+            </select>
+        </label><br><br>
+
+        <button type="submit">Save and View Matches</button>
+    </form>
+</body>
+</html>

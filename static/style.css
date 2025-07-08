@@ -1,0 +1,83 @@
+/* Base styles */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    padding: 40px;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+}
+
+/* Headers */
+h1 {
+    color: #ff7f50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Forms */
+form {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+select,
+button,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 16px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+/* Buttons */
+button {
+    background-color: #ff7f50;
+    color: #fff;
+    border: none;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #e5673d;
+}
+
+/* Links */
+a {
+    color: #0077cc;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Match cards */
+.match-card {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 16px 0;
+    background-color: #fff;
+}
+
+/* Chat box */
+.chat-box {
+    background: #f1f1f1;
+    padding: 10px;
+    height: 300px;
+    overflow-y: auto;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}

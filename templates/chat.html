@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat with {{ peer.alias }} – KindLink</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Chat with {{ peer.alias }}</h1>
+    <div style="background:#f9f9f9; padding:10px; height:300px; overflow-y:scroll;">
+        {% for m in messages %}
+            <p><b>{{ 'You' if m.sender_id == user.id else peer.alias }}:</b> {{ m.content }}</p>
+        {% endfor %}
+    </div>
+    <form action="/chat/{{ peer.id }}" method="post">
+        <input name="content" placeholder="Type a message..." style="width:70%;">
+        <button type="submit">Send</button>
+    </form>
+    <p><a href="/matches">← Back to Matches</a></p>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches – KindLink</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Your Top Matches 💞</h1>
+    {% for match in matches %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+            <h3>{{ match.user.alias }}</h3>
+            <p>Shared Interests: {{ match.shared | join(', ') }}</p>
+            <form action="/like" method="post">
+                <input type="hidden" name="target_id" value="{{ match.user.id }}">
+                <button type="submit">Start Chat</button>
+            </form>
+        </div>
+    {% endfor %}
+    <p><a href="/">← Home</a></p>
+</body>
+</html>

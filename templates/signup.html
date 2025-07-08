@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up – KindLink</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Create Your Account</h1>
+    <form action="/signup" method="post" enctype="multipart/form-data">
+        <label>Username: <input name="username" required></label><br>
+        <label>Password: <input type="password" name="password" required></label><br>
+        <label>Upload Avatar: <input type="file" name="avatar"></label><br><br>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p><a href="/">← Home</a></p>
+</body>
+</html>
+
