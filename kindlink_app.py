@@ -89,12 +89,110 @@ def get_user_from_session(request: Request):
 def age_diff(a: int, b: int) -> int:
     return abs(a - b)
 
+
+def get_jumpshot_recommendations(release_ms: int, cue_timing: str, shot_type: str):
+    jumpshot_library = [
+        {
+            "name": "Quick Guard Creator",
+            "base": "Curry-Style Quick Base",
+            "releases": "Release 1: Kyrie • Release 2: Garland",
+            "blend": "65/35",
+            "ideal_range": (430, 520),
+            "strengths": "Fast green window and high separation for small guards.",
+        },
+        {
+            "name": "Balanced Wing Pro",
+            "base": "Kobe-Style Wing Base",
+            "releases": "Release 1: Tatum • Release 2: Booker",
+            "blend": "55/45",
+            "ideal_range": (520, 620),
+            "strengths": "Stable timing cue with balanced contest resistance.",
+        },
+        {
+            "name": "Smooth Big Tempo",
+            "base": "Dirk-Style Stretch Base",
+            "releases": "Release 1: Bosh • Release 2: Aldridge",
+            "blend": "50/50",
+            "ideal_range": (620, 760),
+            "strengths": "Easy visual cue and forgiving timing on pop and fades.",
+        },
+        {
+            "name": "Hybrid Shot Hunter",
+            "base": "Paul George-Style Hybrid Base",
+            "releases": "Release 1: Korver • Release 2: Durant",
+            "blend": "40/60",
+            "ideal_range": (500, 590),
+            "strengths": "Strong for rhythm shooting and pull-up consistency.",
+        },
+    ]
+
+    cue_adjustment = {
+        "push": -20,
+        "set-point": 0,
+        "release": 20,
+    }.get(cue_timing, 0)
+
+    type_adjustment = {
+        "spot-up": 10,
+        "off-dribble": -10,
+        "catch-and-shoot": 0,
+    }.get(shot_type, 0)
+
+    adjusted_release = release_ms + cue_adjustment + type_adjustment
+
+    ranked = []
+    for build in jumpshot_library:
+        low, high = build["ideal_range"]
+        midpoint = (low + high) / 2
+        distance = abs(adjusted_release - midpoint)
+        confidence = max(55, 100 - int(distance / 3))
+        ranked.append({**build, "confidence": confidence, "distance": distance})
+
+    ranked.sort(key=lambda item: item["distance"])
+    return ranked[:3], adjusted_release
+
 # --- Routes ---
 
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
     user = get_user_from_session(request)
     return templates.TemplateResponse("home.html", {"request": request, "user": user})
+
+
+@app.get("/jumpshot", response_class=HTMLResponse)
+def jumpshot_page(request: Request):
+    return templates.TemplateResponse(
+        "jumpshot.html",
+        {
+            "request": request,
+            "recommendations": [],
+            "release_ms": 560,
+            "cue_timing": "set-point",
+            "shot_type": "catch-and-shoot",
+            "adjusted_release": None,
+        },
+    )
+
+
+@app.post("/jumpshot", response_class=HTMLResponse)
+def jumpshot_recommend(
+    request: Request,
+    release_ms: int = Form(...),
+    cue_timing: str = Form(...),
+    shot_type: str = Form(...),
+):
+    recommendations, adjusted_release = get_jumpshot_recommendations(release_ms, cue_timing, shot_type)
+    return templates.TemplateResponse(
+        "jumpshot.html",
+        {
+            "request": request,
+            "recommendations": recommendations,
+            "release_ms": release_ms,
+            "cue_timing": cue_timing,
+            "shot_type": shot_type,
+            "adjusted_release": adjusted_release,
+        },
+    )
 
 @app.get("/signup")
 def signup_page(request: Request):

@@ -81,3 +81,8 @@ a:hover {
     border-radius: 6px;
     margin-bottom: 16px;
 }
+
+.note {
+    font-size: 0.95rem;
+    color: #5f6368;
+}
