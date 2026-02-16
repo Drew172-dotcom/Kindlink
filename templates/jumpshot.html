@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2K26 Jumpshot Recommender</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>2K26 Custom Jumpshot Maker</h1>
+    <p>Enter your average PS5 release timing to get a build recommendation similar to a 2K Labs style workflow.</p>
+
+    <form action="/jumpshot" method="post">
+        <label for="release_ms">Average button release timing (milliseconds)</label>
+        <input id="release_ms" type="number" min="350" max="900" step="5" name="release_ms" value="{{ release_ms }}" required>
+
+        <label for="cue_timing">Preferred visual cue</label>
+        <select id="cue_timing" name="cue_timing">
+            <option value="push" {% if cue_timing == 'push' %}selected{% endif %}>Push (earlier)</option>
+            <option value="set-point" {% if cue_timing == 'set-point' %}selected{% endif %}>Set Point (middle)</option>
+            <option value="release" {% if cue_timing == 'release' %}selected{% endif %}>Release (later)</option>
+        </select>
+
+        <label for="shot_type">Most common shot type</label>
+        <select id="shot_type" name="shot_type">
+            <option value="catch-and-shoot" {% if shot_type == 'catch-and-shoot' %}selected{% endif %}>Catch and Shoot</option>
+            <option value="spot-up" {% if shot_type == 'spot-up' %}selected{% endif %}>Spot Up</option>
+            <option value="off-dribble" {% if shot_type == 'off-dribble' %}selected{% endif %}>Off Dribble</option>
+        </select>
+
+        <button type="submit">Recommend My Jumpshot</button>
+    </form>
+
+    {% if recommendations %}
+    <section>
+        <h2>Best Matches</h2>
+        <p><strong>Adjusted release profile:</strong> {{ adjusted_release }} ms</p>
+        {% for build in recommendations %}
+            <div class="match-card">
+                <h3>{{ loop.index }}. {{ build.name }} ({{ build.confidence }}% fit)</h3>
+                <p><strong>Base:</strong> {{ build.base }}</p>
+                <p><strong>Releases:</strong> {{ build.releases }}</p>
+                <p><strong>Blend:</strong> {{ build.blend }}</p>
+                <p><strong>Ideal release range:</strong> {{ build.ideal_range[0] }}–{{ build.ideal_range[1] }} ms</p>
+                <p><strong>Why it fits:</strong> {{ build.strengths }}</p>
+            </div>
+        {% endfor %}
+        <p class="note">Tip: if your online latency changes, increase or decrease your release by ~15ms and retest.</p>
+    </section>
+    {% endif %}
+
+    <p><a href="/">← Back to Home</a></p>
+</body>
+</html>
